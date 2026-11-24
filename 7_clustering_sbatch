@@ -1,0 +1,20 @@
+#!/bin/bash
+#
+#SBATCH --cpus-per-task=1
+#SBATCH --job-name=Fullab_Clust_DPP_WR
+#
+#
+
+analysisPath="/mnt/lustre/RDS-ephemeral/mittal/IMBIN_91_BSP250_wholerep_VIDO_23102024/analysis_re_18072025/fastas4Clustering_ANALYSIS_18-07-2025/clustering_fullab/DPP_WR_clus"
+fastaPath=${analysisPath}
+
+# Identity values to loop over
+identities=("0.90" "0.92" "0.94" "0.96" "0.98")
+
+# Loop over each identity percentage and run the clustering script
+for identity in "${identities[@]}"; do
+    ${analysisPath}"/6_clustering_new_numbering.sh" \
+        ${fastaPath}"/DPP_WR_VDJ_AA_Annotated4Clustering_HEAVY.fasta" \
+        ANALYSIS_24-07-2025 \
+        $identity
+done
